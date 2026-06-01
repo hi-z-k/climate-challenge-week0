@@ -16,10 +16,6 @@ FILE_IDS = {
 
 @st.cache_data
 def load_data(country):
-    local_path = f"data/{country}_clean.csv"
-    if os.path.exists(local_path):
-        return pd.read_csv(local_path)
-    
     url = f"https://github.com/user-attachments/files/{FILE_IDS[country]}/{country}_clean.csv"
     return pd.read_csv(urlopen(url))
 
@@ -61,11 +57,6 @@ These insights support Ethiopia's data-driven position
 as it prepares to host COP32 in Addis Ababa.
 '''
 
-
-
-@st.cache_data
-def load_data(country):
-    return pd.read_csv(f"../data/{country}_clean.csv")
 
 numeric_attributes = ['T2M', 'T2M_MAX', 'T2M_MIN', 'T2M_RANGE', 'PRECTOTCORR', 'RH2M', 'WS2M', 'WS2M_MAX', 'PS', 'QV2M']
 def describe_dataframe(df, attributes=None):
