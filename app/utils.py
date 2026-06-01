@@ -67,8 +67,7 @@ as it prepares to host COP32 in Addis Ababa.
 def load_data(country):
     return pd.read_csv(f"../data/{country}_clean.csv")
 
-numeric_attributes = sorted(load_data('Ethiopia').columns.difference(['YEAR', 'DOY', 'MONTH','COUNTRY','DATE']))
-
+numeric_attributes = ['T2M', 'T2M_MAX', 'T2M_MIN', 'T2M_RANGE', 'PRECTOTCORR', 'RH2M', 'WS2M', 'WS2M_MAX', 'PS', 'QV2M']
 def describe_dataframe(df, attributes=None):
     if attributes or (attributes and len(attributes)):
         return df[attributes].describe()
