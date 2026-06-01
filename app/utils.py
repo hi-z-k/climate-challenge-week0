@@ -50,7 +50,7 @@ def load_data(country):
 numeric_attributes = sorted(load_data('Ethiopia').columns.difference(['YEAR', 'DOY', 'MONTH','COUNTRY','DATE']))
 
 def describe_dataframe(df, attributes=None):
-    if attributes or len(attributes):
+    if attributes or (attributes and len(attributes)):
         return df[attributes].describe()
     return df[numeric_attributes].describe()
 
@@ -146,3 +146,51 @@ def create_plot_with_slider(aggregate_data, plot_function, key):
     filtered_df = _filter_by_years(aggregate_data, selected_years[0], selected_years[1])
     
     return plot_function(filtered_df)
+
+
+def create_correlation_heatmap(df, figsize=(10, 8)):
+    data = df[numeric_attributes]
+    plt.figure(figsize=figsize)
+    corr_heatmap = sns.heatmap(data.corr(numeric_only=True), cmap="Purples", center=0)
+    plt.title('Correlation Heatmap of Climate Variables')
+    plt.tight_layout()
+    return plt
+
+def create_scatter_plot(df, x, y, alpha=0.2, size=10, sizes=None, figsize=(10, 6)):
+    plt.figure(figsize=figsize)
+    sns.set(style="whitegrid")
+    
+    sns.scatterplot(
+        data=df,
+        x=x,
+        y=y,
+        alpha=alpha,
+        size=size,
+        sizes=sizes,
+        s=size if not sizes else None,
+        legend=False
+    )
+    
+    if sizes:
+        plt.title(f'{x} vs. {y} (Bubble size = {size})')
+    else:
+        plt.title(f'{x} vs. {y}')
+    
+    plt.tight_layout()
+    return plt
+
+
+def create_bubble_plot(df, x, y, size_var, alpha=0.2, sizes=(20, 500), figsize=(10, 6)):
+    return create_scatter_plot(df, x, y, alpha=alpha, size=size_var, sizes=sizes, figsize=figsize)
+
+def create_distribution_plot(df, variable, log_scale=True, figsize=(10, 6)):
+    plt.figure(figsize=figsize)
+    sns.histplot(
+        data=df,
+        x=variable,
+        log_scale=log_scale
+    )
+    plt.title(f'Distribution of {variable}')
+    plt.xlabel(variable)
+    plt.ylabel('Count')
+    return plt
