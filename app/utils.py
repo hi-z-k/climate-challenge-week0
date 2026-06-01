@@ -3,9 +3,29 @@ import streamlit as st
 import seaborn as sns
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
+import os
+from urllib.request import urlopen
 
+FILE_IDS = {
+    'Ethiopia': '28474802',
+    'Kenya': '28474805',
+    'Sudan': '28474808',
+    'Tanzania': '28474814',
+    'Nigeria': '28474806'
+}
+
+@st.cache_data
+def load_data(country):
+    local_path = f"data/{country}_clean.csv"
+    if os.path.exists(local_path):
+        return pd.read_csv(local_path)
+    
+    url = f"https://github.com/user-attachments/files/{FILE_IDS[country]}/{country}_clean.csv"
+    return pd.read_csv(urlopen(url))
 
 countries = ['Ethiopia', 'Kenya', 'Sudan', 'Tanzania', 'Nigeria']
+
+
 aggregation = {
     'sum': lambda x: x.sum(),
     'mean': lambda x: x.mean()
