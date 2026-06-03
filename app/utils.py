@@ -3,7 +3,7 @@ import streamlit as st
 import seaborn as sns
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
-import os
+import analysis as eda
 from urllib.request import urlopen
 
 FILE_IDS = {
@@ -20,7 +20,7 @@ def load_data(country):
     return pd.read_csv(urlopen(url))
 
 countries = ['Ethiopia', 'Kenya', 'Sudan', 'Tanzania', 'Nigeria']
-
+countries.sort()
 
 aggregation = {
     'sum': lambda x: x.sum(),
@@ -204,3 +204,15 @@ def create_distribution_plot(df, variable, log_scale=True, figsize=(10, 6)):
     plt.xlabel(variable)
     plt.ylabel('Count')
     return plt
+
+def create_eda_section(title, plotter, country):
+    with st.expander(title):
+        with st.container():
+            plt = plotter()
+            st.pyplot(plt)
+            
+            eda_text = eda.eda_analysis.get(country, {}).get(title)
+            if eda_text:
+                st.write(eda_text)
+            else:
+                st.info("Analysis not yet available for this country.")
